@@ -1,21 +1,21 @@
 /**
- * English Saga - vocabulary learning app
+ * Italian Saga - vocabulary learning app
  * Fully static, persists progress in localStorage, no backend required.
  */
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "englishSaga.state.v1";
-  const THEME_STORAGE_KEY = "englishSaga.theme.v1";
+  const STORAGE_KEY = "italianSaga.state.v1";
+  const THEME_STORAGE_KEY = "italianSaga.theme.v1";
   const SAGA_DATA_URL = "data/saga.json";
   const QUESTIONS_PER_ROUND = 20;
   const POINTS_PER_LEVEL = 50;
   const AUTO_ADVANCE_CORRECT_MS = 1100;
 
   const QUESTION_TYPES = {
-    MC_TO_BASE: "mc_to_base", // show english, choose base-language translation
-    MC_TO_ENGLISH: "mc_to_english", // show base-language translation, choose english
-    TEXT_TO_ENGLISH: "text_to_english", // show base-language translation, type english
+    MC_TO_BASE: "mc_to_base", // show italian, choose base-language translation
+    MC_TO_ENGLISH: "mc_to_english", // show base-language translation, choose italian
+    TEXT_TO_ENGLISH: "text_to_english", // show base-language translation, type italian
   };
 
   /** @type {{ saga: object|null, state: object, round: object|null }} */
@@ -138,37 +138,12 @@
     return Math.floor(points / POINTS_PER_LEVEL) + 1;
   }
 
-  // Expand common contractions so typed answers like "I am" / "you are" are
-  // accepted even when the saga data uses the contracted form ("I'm" / "you're").
-  const CONTRACTION_EXPANSIONS = [
-    [/\bi'm\b/g, "i am"],
-    [/\byou're\b/g, "you are"],
-    [/\bwe're\b/g, "we are"],
-    [/\bthey're\b/g, "they are"],
-    [/\bhe's\b/g, "he is"],
-    [/\bshe's\b/g, "she is"],
-    [/\bit's\b/g, "it is"],
-    [/\bthat's\b/g, "that is"],
-    [/\bwhat's\b/g, "what is"],
-    [/\bisn't\b/g, "is not"],
-    [/\baren't\b/g, "are not"],
-    [/\bdon't\b/g, "do not"],
-    [/\bdoesn't\b/g, "does not"],
-    [/\bdidn't\b/g, "did not"],
-    [/\bcan't\b/g, "cannot"],
-    [/\bwon't\b/g, "will not"],
-    [/\blet's\b/g, "let us"],
-  ];
-
   function normalizeAnswer(str) {
     let normalized = str
       .trim()
       .toLowerCase()
       .replace(/[\u2018\u2019]/g, "'") // curly apostrophes -> straight
-      .replace(/\s+/g, " ");
-    CONTRACTION_EXPANSIONS.forEach(([pattern, replacement]) => {
-      normalized = normalized.replace(pattern, replacement);
-    });
+      .replace(/\s+/g, " ");
     return normalized;
   }
 
@@ -361,11 +336,11 @@
         : (appState.saga.baseLanguage || "base").toUpperCase();
 
     if (question.type === QUESTION_TYPES.MC_TO_BASE) {
-      el.questionKicker.textContent = `English → ${baseLangLabel}`;
+      el.questionKicker.textContent = `Italian → ${baseLangLabel}`;
     } else if (question.type === QUESTION_TYPES.MC_TO_ENGLISH) {
-      el.questionKicker.textContent = `${baseLangLabel} → English (choose)`;
+      el.questionKicker.textContent = `${baseLangLabel} → Italian (choose)`;
     } else {
-      el.questionKicker.textContent = `${baseLangLabel} → English (type)`;
+      el.questionKicker.textContent = `${baseLangLabel} → Italian (type)`;
     }
 
     el.questionPrompt.textContent = question.prompt;

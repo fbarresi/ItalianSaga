@@ -1,17 +1,17 @@
-# 📖 English Saga
+# 📖 Italian Saga
 
-**English Saga** is a free, static, no-login vocabulary trainer that turns learning English into a story-driven adventure. Pick a name, dive into a chapter, and answer quiz questions to earn learning points and level up — all running entirely in your browser, with zero backend and zero accounts.
+**Italian Saga** is a free, static, no-login vocabulary trainer that turns learning Italian into a story-driven adventure. Pick a name, dive into a chapter, and answer quiz questions to earn learning points and level up — all running entirely in your browser, with zero backend and zero accounts.
 
-👉 **[Play it live](https://fbarresi.github.io/EnglishSaga/)** *(enable GitHub Pages on this repo to activate the link)*
+👉 **[Play it live](https://fbarresi.github.io/ItalianCiao/)** *(enable GitHub Pages on this repo to activate the link)*
 
 ## ✨ Features
 
 - **No registration** — just type a name and start learning immediately.
 - **Chapter-based sagas** — vocabulary is organized into themed chapters loaded from a simple JSON file.
 - **Mixed quiz formats** — each round of 20 questions randomly mixes:
-  - Multiple choice: translate **from** English
-  - Multiple choice: translate **to** English
-  - Free-text input: type the English translation
+  - Multiple choice: translate **from** Italian
+  - Multiple choice: translate **to** Italian
+  - Free-text input: type the Italian translation
 - **Points & levels** — 1 learning point per correct answer, a new level every 50 points.
 - **Per-chapter progress** — see how many points you've earned in every chapter.
 - **Everything persists locally** — your name and progress are saved in `localStorage`, right in your browser. No server, no database, no tracking.
@@ -42,7 +42,7 @@ All vocabulary lives in [`data/saga.json`](data/saga.json). It's a simple JSON f
 
 - `baseLanguage` is just a label for the UI (e.g. `de`, `fr`, `es`) describing the language of the `translation` field.
 - Each chapter is an independent "round pool" — add as many chapters and words as you like.
-- The example saga included here has **9 chapters and 183 words/phrases** (English → German) to help you get started quickly.
+- The example saga included here has **5 chapters and 100 words/phrases** (Italian → German) to help you get started quickly.
 
 ## 🍴 Make it your own!
 
